@@ -71,11 +71,6 @@ Family finance:
 ## Flying
 **FLY Aviation** (https://flyaviationmi.com/) — FLY Aviation, LLC, a Michigan company owned by two families who share a Piper Cherokee, based at KONZ. Publishes free pilot study guides at https://flyaviationmi.com/guides.
 
-## Free Tools
-1. **WriteMySalesScript** (https://writemysalesscript.com/) — AI-powered sales script generation
-2. **VisibilityAnalyzer** (https://visibilityanalyzer.com/) — SEO and LLM visibility analysis
-3. **B2B Marketing Battlecard** (https://b2bmarketingbattlecard.com/) — Competitive intelligence
-
 ## Books
 The canonical, current list is https://billrice.com/books.
 Leads:

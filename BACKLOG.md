@@ -18,7 +18,7 @@ Bill: billrice.com is the **complete picture of all his work, projects and inter
 - Nav: About · Books · Work · Essays · Now · Contact. `/book` (the LBP page) stays live and in the sitemap.
 
 ### Open — decisions for Bill
-- [ ] Homepage "My Projects" (Sanity) and `/projects` still show the old five sites, and the homepage still lists the three AI tools Bill did not select as current. Point them at `/work`, or retire them?
+- [x] **Homepage points at /work** (Bill, 28 Nov). Books strip renders from the catalog; companies, BRSG sites and FLY Aviation render from `src/content/work.ts`; the Free Tools section is gone; `/projects` 301s to `/work` (the `/projects/[slug]` pages stay). The Sanity `company`, `project` and `tool` docs are no longer read by the homepage; `/api/bio` still serves them.
 - [ ] Sites found in Vercel that Bill has not described: getagedleads.com (Aged Lead Store), reinvestorwatch.com, databrokernow.com, getdropprivacy.com, tailcomps.com, zoomcasa.com. List any of them?
 - [ ] Is Bill a pilot himself (for the /about bio)?
 - [ ] Repo-wide eslint config fails to load (circular plugin reference); `next lint` is gone in Next 16. Pre-existing.
