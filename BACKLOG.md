@@ -7,6 +7,24 @@ Single source of truth for billrice.com work. Last updated 2026-07-30.
 
 ---
 
+## 2026-11-28 — /books, /work, and the shared catalog (Bill's direction)
+
+Bill: billrice.com is the **complete picture of all his work, projects and interests**: author home and compendium.
+
+- **`/books` is permanent.** Every book's printed "Also by Bill Rice" page ends with "The full, current list is at billrice.com/books". Never move or rename the route. Grouped by reader: Leads, Team of One, then Fiction as William Jeffries.
+- **The book list is not edited here.** It comes from `billriceusa/books-shared` `series/catalog.json` (Bill Rice books) and `billriceusa/penwell` `catalog.json` (William Jeffries). `npm run sync:catalog` writes `src/content/*-catalog.json` and `public/books/*.jpg`; commit the result. Same pattern as williamjeffriesbooks.com.
+- **William Jeffries is named and linked** (Bill amended the 24 Oct separation rule). Separate `@id`; no `sameAs` without Bill's call.
+- **`/work`** holds the companies, the BRSG sites by vertical, a pointer to /books, and FLY Aviation (business and passion). Data in `src/content/work.ts`. Never an N-number, hangar location, or the sons' names/ages/photos.
+- Nav: About · Books · Work · Essays · Now · Contact. `/book` (the LBP page) stays live and in the sitemap.
+
+### Open — decisions for Bill
+- [ ] Homepage "My Projects" (Sanity) and `/projects` still show the old five sites, and the homepage still lists the three AI tools Bill did not select as current. Point them at `/work`, or retire them?
+- [ ] Sites found in Vercel that Bill has not described: getagedleads.com (Aged Lead Store), reinvestorwatch.com, databrokernow.com, getdropprivacy.com, tailcomps.com, zoomcasa.com. List any of them?
+- [ ] Is Bill a pilot himself (for the /about bio)?
+- [ ] Repo-wide eslint config fails to load (circular plugin reference); `next lint` is gone in Next 16. Pre-existing.
+
+---
+
 ## 2026-07-28 — What this site is for (Bill's direction)
 
 **The site is the hub to all of Bill's work** — and, over time, the home for **a few seminal essays** on his thinking, philosophy, and predictions about where the industry goes. Not a content mill. A small number of pieces that only he can write.

@@ -23,6 +23,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: [`${BASE_URL}/bill-rice-headshot.jpg`],
     },
     {
+      url: `${BASE_URL}/books`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/work`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/book`,
       lastModified,
       changeFrequency: 'monthly',

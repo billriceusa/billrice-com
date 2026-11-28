@@ -4,15 +4,15 @@ export function Header() {
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-3">
+        <div className="flex items-center justify-between gap-4 py-3">
           <Link
             href="/"
-            className="text-base font-semibold text-black hover:text-black focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
+            className="shrink-0 whitespace-nowrap text-base font-semibold text-black hover:text-black focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
             aria-label="BillRice.com home"
           >
             Bill Rice
           </Link>
-          <nav aria-label="Main navigation" className="flex items-center gap-6">
+          <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 sm:gap-6">
             <Link
               href="/about"
               className="text-sm text-black hover:underline focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
@@ -20,10 +20,16 @@ export function Header() {
               About
             </Link>
             <Link
-              href="/book"
+              href="/books"
               className="text-sm text-black hover:underline focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
             >
-              Book
+              Books
+            </Link>
+            <Link
+              href="/work"
+              className="text-sm text-black hover:underline focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
+            >
+              Work
             </Link>
             <Link
               href="/essays"
