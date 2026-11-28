@@ -19,8 +19,8 @@ Bill: billrice.com is the **complete picture of all his work, projects and inter
 
 ### Open — decisions for Bill
 - [x] **Homepage points at /work** (Bill, 28 Nov). Books strip renders from the catalog; companies, BRSG sites and FLY Aviation render from `src/content/work.ts`; the Free Tools section is gone; `/projects` 301s to `/work` (the `/projects/[slug]` pages stay). The Sanity `company`, `project` and `tool` docs are no longer read by the homepage; `/api/bio` still serves them.
-- [ ] Sites found in Vercel that Bill has not described: getagedleads.com (Aged Lead Store), reinvestorwatch.com, databrokernow.com, getdropprivacy.com, tailcomps.com, zoomcasa.com. List any of them?
-- [ ] Is Bill a pilot himself (for the /about bio)?
+- [x] Vercel sites (Bill, 28 Nov): **list** reinvestorwatch.com, databrokernow.com, tailcomps.com. **Never list** getagedleads.com, getdropprivacy.com, zoomcasa.com, zoomcasaleadtrace.com: client or client-related work.
+- [x] Bill is a pilot (28 Nov). Said on /about (code-owned "Beyond the Office" section, not Sanity), /work and the homepage.
 - [ ] Repo-wide eslint config fails to load (circular plugin reference); `next lint` is gone in Next 16. Pre-existing.
 
 ---

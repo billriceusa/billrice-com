@@ -65,11 +65,15 @@ Lending:
 Real estate investing:
 8. **ProInvestorHub** (https://proinvestorhub.com/) — Real estate investing guides, calculators and market data
 9. **REinvestorguide** (https://reinvestorguide.com/) — Financing for real estate investors
+10. **REinvestorWatch** (https://reinvestorwatch.com/) — Investment property analysis and market insights
+Data:
+11. **Data Broker Now** (https://databrokernow.com/) — Storefront platform for data brokers, under the broker's own brand and domain
 Family finance:
-10. **The Estate Gap** (https://theestategap.com/) — Estate and legacy planning in plain English
+12. **The Estate Gap** (https://theestategap.com/) — Estate and legacy planning in plain English
 
 ## Flying
-**FLY Aviation** (https://flyaviationmi.com/) — FLY Aviation, LLC, a Michigan company owned by two families who share a Piper Cherokee, based at KONZ. Publishes free pilot study guides at https://flyaviationmi.com/guides.
+Bill is a pilot. **FLY Aviation** (https://flyaviationmi.com/) — FLY Aviation, LLC, a Michigan company owned by two families who share a Piper Cherokee, based at KONZ. Publishes free pilot study guides at https://flyaviationmi.com/guides.
+**TailComps** (https://tailcomps.com/) — Used-airplane valuation by tail number: bid range and walk-away price.
 
 ## Books
 The canonical, current list is https://billrice.com/books.

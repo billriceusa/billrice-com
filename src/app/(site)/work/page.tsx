@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BRSG_SITES, COMPANIES, FLYING, type WorkItem } from '@/content/work'
+import { AVIATION, BRSG_SITES, COMPANIES, FLYING, type WorkItem } from '@/content/work'
 import { FICTION } from '@/lib/catalog'
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default function WorkPage() {
       <header className="max-w-2xl">
         <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl">Work</h1>
         <p className="mt-4 text-lg text-gray-600 text-pretty">
-          The companies I run, the sites my strategy group publishes, the books, and the airplane.
+          The companies I run, the sites my strategy group publishes, the books, and flying.
         </p>
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a href="#companies" className="underline hover:text-[#E6BB00]">Companies</a>
@@ -68,7 +68,7 @@ export default function WorkPage() {
       <section aria-labelledby="sites" className="mt-20 scroll-mt-8">
         <SectionHeading
           id="sites"
-          intro="Bill Rice Strategy Group publishes and runs a portfolio of independent education sites, each built for one audience in one vertical."
+          intro="Bill Rice Strategy Group publishes and runs a portfolio of independent sites and platforms, each built for one audience in one vertical."
         >
           BRSG sites
         </SectionHeading>
@@ -106,7 +106,9 @@ export default function WorkPage() {
         <SectionHeading id="flying">Flying</SectionHeading>
         <div className="mt-6 max-w-2xl rounded-lg bg-[#0F1B2D] text-white p-6 sm:p-8">
           <p className="text-2xl font-black tracking-wide">{FLYING.name.toUpperCase()}</p>
-          <p className="mt-4 text-white/90 text-pretty">{FLYING.business}</p>
+          <p className="mt-4 text-white/90 text-pretty">
+            {FLYING.pilot} {FLYING.business}
+          </p>
           <p className="mt-3 text-white/90 text-pretty">{FLYING.passion}</p>
           <p className="mt-3 text-white/80 text-pretty">{FLYING.guides}</p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -128,6 +130,11 @@ export default function WorkPage() {
             </a>
           </div>
         </div>
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          {AVIATION.map((item) => (
+            <ItemCard key={item.name} item={item} />
+          ))}
+        </ul>
       </section>
     </div>
   )

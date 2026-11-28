@@ -260,7 +260,7 @@ export default async function HomePage() {
                 ))}
               </div>
 
-              <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="mt-12 grid sm:grid-cols-3 lg:grid-cols-5 gap-8">
                 {BRSG_SITES.map((group) => (
                   <div key={group.slug}>
                     <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">{group.name}</h3>
@@ -286,7 +286,9 @@ export default async function HomePage() {
               <div className="mt-12 rounded-lg bg-[#0F1B2D] text-white p-6 sm:flex sm:items-center sm:justify-between gap-6">
                 <div>
                   <p className="font-black tracking-wide">{FLYING.name.toUpperCase()}</p>
-                  <p className="mt-2 text-white/90 text-pretty">{FLYING.business}</p>
+                  <p className="mt-2 text-white/90 text-pretty">
+                    {FLYING.pilot} {FLYING.business}
+                  </p>
                 </div>
                 <a
                   href={FLYING.url}

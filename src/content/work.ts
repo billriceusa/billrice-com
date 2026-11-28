@@ -8,6 +8,10 @@
  *  - BRSG: never name current clients or their tactics.
  *  - A site goes on this list only after Bill has described it or named it as
  *    current. Ask before adding one found only in Vercel or GitHub.
+ *  - NEVER LIST (Bill, 28 Nov 2026: client or client-related work):
+ *    getagedleads.com (Aged Lead Store), getdropprivacy.com, zoomcasa.com,
+ *    zoomcasaleadtrace.com. Internal dashboards (mysparkfile.com,
+ *    myagencyco.com) are not public work either.
  *  - FLY Aviation: never an N-number, the hangar location, a street address,
  *    or the names, ages or photos of the two sons (that site's own CLAUDE.md).
  */
@@ -108,9 +112,26 @@ export const BRSG_SITES: WorkGroup[] = [
         description: 'Real estate investing guides, calculators and market data, with a weekly investor newsletter.',
       },
       {
+        name: 'REinvestorWatch',
+        url: 'https://reinvestorwatch.com/',
+        description: 'Investment property analysis and market insights for real estate investors.',
+      },
+      {
         name: 'REinvestorguide',
         url: 'https://reinvestorguide.com/',
         description: 'Financing for real estate investors: DSCR loans, fix and flip, bridge loans and HELOCs.',
+      },
+    ],
+  },
+  {
+    slug: 'data',
+    name: 'Data',
+    items: [
+      {
+        name: 'Data Broker Now',
+        url: 'https://databrokernow.com/',
+        description:
+          'A storefront platform for data brokers: their buyers filter, see live counts and check out under the broker\'s own brand, on the broker\'s own domain.',
       },
     ],
   },
@@ -135,7 +156,18 @@ export const FLYING = {
   // Owners' wording (flyaviationmi.com home page). Do not add detail beyond it.
   business:
     'FLY Aviation, LLC is a Michigan company owned by two families who share a Piper Cherokee and a love of flying, based at KONZ.',
+  pilot: "I'm a pilot.",
   passion: 'We are helping our two sons pursue their dream of flying as a profession.',
   guides:
     'The site also carries the free study guides our pilots use, from the knowledge test to the traffic pattern at our home field. Free to read and print.',
 }
+
+/** Aviation projects of Bill's own, shown with FLY Aviation. */
+export const AVIATION: WorkItem[] = [
+  {
+    name: 'TailComps',
+    url: 'https://tailcomps.com/',
+    description:
+      'What a used airplane is worth, and when to walk away. It follows each airplane by tail number across listings, price cuts and the FAA registry, then gives a bid range and a walk-away price.',
+  },
+]
