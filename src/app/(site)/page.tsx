@@ -3,14 +3,10 @@ import Image from 'next/image'
 import {
   siteEntityGraph,
 } from '@/lib/structured-data'
-import { AMAZON_LBP_URL } from '@/lib/books'
 import { sanityFetch } from '@/sanity/lib/live'
-import {
-  SITE_SETTINGS_QUERY,
-  COMPANIES_QUERY,
-  PROJECTS_QUERY,
-  TOOLS_QUERY,
-} from '@/sanity/lib/queries'
+import { SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
+import { BOOK_GROUPS, FICTION, STATUS_LABEL, coverSrc } from '@/lib/catalog'
+import { BRSG_SITES, COMPANIES, FLYING } from '@/content/work'
 import { PortableText } from '@/components/portable-text'
 import { JsonLd } from '@/components/json-ld'
 
@@ -27,107 +23,6 @@ type SiteSettings = {
   } | null
 }
 
-type Company = {
-  _id: string
-  name: string | null
-  slug: string | null
-  description: string | null
-  url: string | null
-}
-
-type Project = {
-  _id: string
-  name: string | null
-  slug: string | null
-  description: string | null
-  url: string | null
-}
-
-type Tool = {
-  _id: string
-  name: string | null
-  description: string | null
-  url: string | null
-  category: string | null
-  price: string | null
-}
-
-const FALLBACK_COMPANIES: Company[] = [
-  {
-    _id: 'f-kaleidico',
-    name: 'Kaleidico',
-    slug: 'kaleidico',
-    description:
-      'High-performance B2C lead generation agency helping mortgage lenders, law firms, and senior living communities build sustainable, scalable sales pipelines.',
-    url: 'https://kaleidico.com/',
-  },
-  {
-    _id: 'f-brsg',
-    name: 'Bill Rice Strategy Group',
-    slug: 'bill-rice-strategy-group',
-    description:
-      'B2B consultancy helping fintech founders and marketing leaders replace guesswork with data-driven frameworks that generate predictable revenue.',
-    url: 'https://billricestrategy.com/',
-  },
-  {
-    _id: 'f-vv',
-    name: 'Verified Vector',
-    slug: 'verified-vector',
-    description:
-      'Programmatic SEO and AI marketing agency for fintech companies. Compliance-ready content and marketing systems at scale.',
-    url: 'https://verifiedvector.com/',
-  },
-]
-
-const FALLBACK_PROJECTS: Project[] = [
-  {
-    _id: 'f-tlb',
-    name: 'The Lead Brief',
-    slug: 'the-lead-brief',
-    description:
-      'Weekly newsletter and podcast on lead generation strategy. Tactics for buying, generating, and converting more leads.',
-    url: 'https://theleadbrief.com/',
-  },
-  {
-    _id: 'f-als',
-    name: 'Aged Lead Sales',
-    slug: 'aged-lead-sales',
-    description:
-      'Sales training and education platform for working aged leads. Playbooks, calculators, and industry-specific strategies for insurance, mortgage, legal, and solar professionals.',
-    url: 'https://agedleadsales.com/',
-  },
-  {
-    _id: 'f-htwl',
-    name: 'How to Work Leads',
-    slug: 'how-to-work-leads',
-    description:
-      'Practical strategies and proven techniques for converting leads into customers, from first contact to close.',
-    url: 'https://howtoworkleads.com/',
-  },
-  {
-    _id: 'f-pih',
-    name: 'ProInvestorHub',
-    slug: 'proinvestorhub',
-    description:
-      'Real estate investing education platform with expert guides, interactive calculators, market data for 50+ cities, and a weekly investor newsletter.',
-    url: 'https://proinvestorhub.com/',
-  },
-  {
-    _id: 'f-clh',
-    name: 'CryptoLendingHub',
-    slug: 'cryptolendinghub',
-    description:
-      'Data-driven crypto lending education with platform reviews, rate comparisons, risk assessments, and DeFi protocol analysis. No hype — just data.',
-    url: 'https://cryptolendinghub.com/',
-  },
-]
-
-const FALLBACK_TOOLS: Tool[] = [
-  { _id: 'f-wmss', name: 'WriteMySalesScript', description: 'AI-powered sales script generation for B2B teams', url: 'https://writemysalesscript.com/', category: 'ai-tool', price: 'Free' },
-  { _id: 'f-va', name: 'VisibilityAnalyzer', description: 'SEO and LLM visibility analysis and optimization', url: 'https://visibilityanalyzer.com/', category: 'ai-tool', price: 'Free' },
-  { _id: 'f-b2b', name: 'B2B Marketing Battlecard', description: 'Competitive intelligence and strategic insights', url: 'https://b2bmarketingbattlecard.com/', category: 'ai-tool', price: 'Free' },
-]
-
 const FALLBACK_HERO_TITLE = 'Bill Rice'
 const FALLBACK_HERO_TAGLINE = "I've stood on all four sides of the consumer-direct lead."
 const FALLBACK_HERO_SUBTEXT =
@@ -135,7 +30,6 @@ const FALLBACK_HERO_SUBTEXT =
 
 // Canonical book destinations — never link the singular or a *.vercel.app preview.
 const LEAD_BUYERS_PLAYBOOK_URL = 'https://leadbuyersplaybook.com'
-const SALES_TEAM_OF_ONE_URL = 'https://salesteamofone.com'
 const LEAD_BRIEF_URL = 'https://theleadbrief.com/'
 
 const ExternalLinkIcon = () => (
@@ -146,27 +40,12 @@ const ExternalLinkIcon = () => (
 
 export default async function HomePage() {
   let settings: SiteSettings | null = null
-  let companies: Company[] = []
-  let projects: Project[] = []
-  let tools: Tool[] = []
   try {
-    const [s, c, p, t] = await Promise.all([
-      sanityFetch({ query: SITE_SETTINGS_QUERY }),
-      sanityFetch({ query: COMPANIES_QUERY }),
-      sanityFetch({ query: PROJECTS_QUERY }),
-      sanityFetch({ query: TOOLS_QUERY }),
-    ])
+    const s = await sanityFetch({ query: SITE_SETTINGS_QUERY })
     settings = s.data as SiteSettings | null
-    companies = (c.data as Company[]) ?? []
-    projects = (p.data as Project[]) ?? []
-    tools = (t.data as Tool[]) ?? []
   } catch {
     // fall through to fallbacks
   }
-
-  if (companies.length === 0) companies = FALLBACK_COMPANIES
-  if (projects.length === 0) projects = FALLBACK_PROJECTS
-  if (tools.length === 0) tools = FALLBACK_TOOLS
 
   const heroTitle = settings?.heroTitle || FALLBACK_HERO_TITLE
   const heroTagline = settings?.heroTagline || FALLBACK_HERO_TAGLINE
@@ -174,8 +53,6 @@ export default async function HomePage() {
   const linkedin = settings?.socialLinks?.linkedin || 'https://www.linkedin.com/in/billrice/'
   const twitter = settings?.socialLinks?.twitter || 'https://x.com/billrice'
   const youtube = settings?.socialLinks?.youtube || 'https://www.youtube.com/@billricestrategy'
-
-  const aiTools = tools.filter((t) => t.category === 'ai-tool')
 
   return (
     <div className="min-h-screen bg-white">
@@ -236,92 +113,57 @@ export default async function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-5xl mx-auto">
               <div className="text-center mb-10">
-                <p className="text-sm font-semibold text-[#E6BB00] uppercase tracking-wide mb-2">The Books</p>
                 <h2 id="books-heading" className="text-3xl font-bold text-gray-900">
-                  Two field guides for the AI era of selling
+                  Books
                 </h2>
                 <p className="mt-2 text-lg text-gray-500">
-                  One on buying leads profitably. One on staying irreplaceable when AI comes for the sales team.
+                  For lead buyers and the agents who work the leads, and the Team of One series for solo operators.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6 items-stretch">
-                {/* The Lead Buyer's Playbook */}
-                <article className="flex flex-col bg-white p-7 border border-gray-200 border-l-4 border-l-[#FFD000] rounded-lg">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-                    Published · November 2025
-                  </p>
-                  <h3 className="text-2xl font-bold text-gray-900">The Lead Buyer&apos;s Playbook</h3>
-                  <p className="mt-1 text-gray-500">
-                    The Enterprise Guide to Buying and Converting Leads Profitably
-                  </p>
-                  <p className="mt-4 text-gray-600 flex-1">
-                    Stop treating lead generation as a procurement problem. The systematic approach that turns lead
-                    buying from a cost center into a competitive advantage — vendor selection, lead quality, speed to
-                    lead, aged leads, compliance, and unit economics.
-                  </p>
-                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={LEAD_BUYERS_PLAYBOOK_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-[#FFD000] hover:bg-[#E6BB00] text-black px-5 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2 text-center"
-                      aria-label="Read The Lead Buyer's Playbook free online (opens in new tab)"
-                    >
-                      Read Free Online
-                    </a>
-                    <a
-                      href={AMAZON_LBP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border-2 border-black hover:bg-black hover:text-white text-black px-5 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 text-center"
-                    >
-                      Buy on Amazon
-                    </a>
-                  </div>
-                  <p className="mt-3 text-sm text-gray-500">
-                    leadbuyersplaybook.com
-                  </p>
-                </article>
+              {/* From the shared catalog, same as /books. Never hand-edit a book here. */}
+              <ul className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {BOOK_GROUPS.flatMap((g) => g.books).map((book) => (
+                  <li key={book.slug} className="min-w-0">
+                    <Link href={`/books#${book.group}`} className="group block rounded focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2">
+                      {book.cover ? (
+                        <Image
+                          src={coverSrc(book.slug)}
+                          alt={`Cover of ${book.title}`}
+                          width={600}
+                          height={960}
+                          sizes="(min-width: 768px) 220px, 45vw"
+                          className="w-full h-auto rounded shadow-md ring-1 ring-black/10"
+                        />
+                      ) : (
+                        <div className="aspect-[5/8] w-full rounded bg-gray-900 p-3 flex items-end shadow-md">
+                          <span className="text-sm font-bold leading-tight text-white">{book.title}</span>
+                        </div>
+                      )}
+                      <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                        {STATUS_LABEL[book.status]}
+                      </p>
+                      <p className="mt-1 font-bold text-gray-900 group-hover:underline">{book.title}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
 
-                {/* Sales Team of One */}
-                <article className="flex flex-col bg-white p-7 border border-gray-200 border-l-4 border-l-black rounded-lg">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-                    Free chapters available now
-                  </p>
-                  <h3 className="text-2xl font-bold text-gray-900">Sales Team of One</h3>
-                  <p className="mt-1 text-gray-500">
-                    How to Stay Irreplaceable When AI Comes for the Sales Team
-                  </p>
-                  <p className="mt-4 text-gray-600 flex-1">
-                    The sales org that used to feed a seller — SDRs, marketing, ops, enablement — is being automated out
-                    from under the people standing on it. There is one safe seat left: be the whole team yourself, and
-                    wield the very thing that is coming for everyone else.
-                  </p>
-                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={SALES_TEAM_OF_ONE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-black hover:bg-gray-800 text-white px-5 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 text-center"
-                      aria-label="Read the opening of Sales Team of One free (opens in new tab)"
-                    >
-                      Read the Opening
-                    </a>
-                    <a
-                      href={`${SALES_TEAM_OF_ONE_URL}/#notify`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border-2 border-black hover:bg-black hover:text-white text-black px-5 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 text-center"
-                    >
-                      Get Notified
-                    </a>
-                  </div>
-                  <p className="mt-3 text-sm text-gray-500">
-                    salesteamofone.com
-                  </p>
-                </article>
-              </div>
+              <p className="mt-10 text-center text-gray-600">
+                <Link
+                  href="/books"
+                  className="inline-block bg-black hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+                >
+                  All the books
+                </Link>
+                <span className="block mt-4 text-sm">
+                  I also write fiction as{' '}
+                  <Link href="/books#fiction" className="text-black underline hover:text-[#E6BB00]">
+                    {FICTION.author}
+                  </Link>
+                  .
+                </span>
+              </p>
             </div>
           </div>
         </section>
@@ -385,24 +227,25 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Companies */}
-        <section className="py-16 bg-gray-50" aria-labelledby="companies-heading">
+        {/* Work: same source as /work (src/content/work.ts) */}
+        <section className="py-16 bg-gray-50" aria-labelledby="work-heading">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 id="companies-heading" className="text-3xl font-bold text-gray-900">My Companies</h2>
-              <p className="mt-4 text-lg text-gray-600">
-                Strategic marketing solutions across multiple ventures
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              {companies.map((company) => (
-                <article
-                  key={company._id}
-                  className="text-center p-6 border border-gray-200 border-l-4 border-l-[#FFD000] rounded-lg hover:shadow-lg hover:border-l-[#E6BB00] transition-all"
-                >
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{company.name}</h3>
-                  {company.description && <p className="text-gray-600 mb-4">{company.description}</p>}
-                  {company.url && (
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 id="work-heading" className="text-3xl font-bold text-gray-900">My Work</h2>
+                <p className="mt-4 text-lg text-gray-600">
+                  Three companies, a portfolio of sites, and an airplane
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8">
+                {COMPANIES.map((company) => (
+                  <article
+                    key={company.name}
+                    className="bg-white text-center p-6 border border-gray-200 border-l-4 border-l-[#FFD000] rounded-lg"
+                  >
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{company.name}</h3>
+                    <p className="text-gray-600 mb-4">{company.description}</p>
                     <a
                       href={company.url}
                       target="_blank"
@@ -413,83 +256,58 @@ export default async function HomePage() {
                       Visit {company.name}
                       <ExternalLinkIcon />
                     </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+                  </article>
+                ))}
+              </div>
 
-        {/* Projects */}
-        <section className="py-16 bg-white" aria-labelledby="projects-heading">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 id="projects-heading" className="text-3xl font-bold text-gray-900">My Projects</h2>
-              <p className="mt-4 text-lg text-gray-600">
-                Authority-driven education platforms and resources across lead generation, real estate investing, and crypto lending
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              {projects.map((project) => (
-                <article
-                  key={project._id}
-                  className="text-center p-6 border border-gray-200 border-l-4 border-l-[#FFD000] rounded-lg bg-gray-50 hover:shadow-lg hover:border-l-[#E6BB00] transition-all"
-                >
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{project.name}</h3>
-                  {project.description && <p className="text-gray-600 mb-4">{project.description}</p>}
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-black hover:text-black font-medium underline"
-                      aria-label={`Visit ${project.name} website (opens in new tab)`}
-                    >
-                      Visit {project.name}
-                      <ExternalLinkIcon />
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Tools */}
-        <section className="py-16 bg-gray-50" aria-labelledby="tools-heading">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 id="tools-heading" className="text-3xl font-bold text-gray-900">Free Tools</h2>
-              <p className="mt-4 text-lg text-gray-600">AI-powered tools I built and give away</p>
-            </div>
-            <div className="max-w-4xl mx-auto">
-              {aiTools.length > 0 && (
-                <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4">Free AI Tools</h3>
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {aiTools.map((tool) => (
-                      <div
-                        key={tool._id}
-                        className="p-4 border border-gray-200 border-l-4 border-l-[#FFD000] rounded-lg hover:shadow-md hover:border-l-[#E6BB00] transition-all"
-                      >
-                        <h4 className="font-medium text-gray-900 mb-2">{tool.name}</h4>
-                        {tool.description && <p className="text-sm text-gray-600 mb-4">{tool.description}</p>}
-                        {tool.url && (
+              <div className="mt-12 grid sm:grid-cols-3 lg:grid-cols-5 gap-8">
+                {BRSG_SITES.map((group) => (
+                  <div key={group.slug}>
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">{group.name}</h3>
+                    <ul className="mt-3 space-y-2">
+                      {group.items.map((item) => (
+                        <li key={item.name}>
                           <a
-                            href={tool.url}
+                            href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center text-black hover:text-black font-medium underline"
+                            className="text-black underline hover:text-[#E6BB00]"
+                            aria-label={`${item.name} (opens in new tab)`}
                           >
-                            Visit {tool.name}
-                            <ExternalLinkIcon />
+                            {item.name}
                           </a>
-                        )}
-                      </div>
-                    ))}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                ))}
+              </div>
+
+              <div className="mt-12 rounded-lg bg-[#0F1B2D] text-white p-6 sm:flex sm:items-center sm:justify-between gap-6">
+                <div>
+                  <p className="font-black tracking-wide">{FLYING.name.toUpperCase()}</p>
+                  <p className="mt-2 text-white/90 text-pretty">
+                    {FLYING.pilot} {FLYING.business}
+                  </p>
                 </div>
-              )}
+                <a
+                  href={FLYING.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 sm:mt-0 inline-block shrink-0 bg-[#FF6B1A] hover:bg-[#e85f12] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+                >
+                  flyaviationmi.com
+                </a>
+              </div>
+
+              <p className="mt-10 text-center">
+                <Link
+                  href="/work"
+                  className="inline-block bg-[#FFD000] hover:bg-[#E6BB00] text-black px-6 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2"
+                >
+                  See all my work
+                </Link>
+              </p>
             </div>
           </div>
         </section>

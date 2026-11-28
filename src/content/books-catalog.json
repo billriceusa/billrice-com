@@ -1,0 +1,98 @@
+{
+  "_about": "The canonical list of every book Bill Rice has published or is publicly writing. billrice.com/books renders from this file (npm run sync:catalog in billrice-com), and each book's 'Also by Bill Rice' back-matter page should be generated from it. Change a fact here first, then sync. Only books that are published or publicly in progress go in `books`; premise-only Team of One titles stay in SERIES-SETUP.md until Bill makes them public. Covers are series/covers/<slug>.jpg. The William Jeffries fiction has its own catalog in billriceusa/penwell; `pen_names` points at it rather than copying it.",
+  "updated": "2026-11-28",
+  "author": "Bill Rice",
+  "publisher": "Bill Rice Strategy Group",
+  "canonical_list_url": "https://billrice.com/books",
+  "back_matter_line": "The full, current list is at billrice.com/books.",
+  "statuses": {
+    "published": "Published",
+    "serializing": "Free online, a chapter at a time",
+    "in-progress": "In progress"
+  },
+  "groups": [
+    {
+      "slug": "leads",
+      "name": "Leads",
+      "reader": "For the people who buy leads, and the people who work them."
+    },
+    {
+      "slug": "team-of-one",
+      "name": "Team of One",
+      "series": true,
+      "reader": "For the solo consultant and the bootstrapping founder: people who are excellent at the work and were never taught to run a company around it.",
+      "description": "Each book takes one problem that is keeping an owner up at night and gives one person a way to handle it. Read them in any order. Every book stands on its own."
+    }
+  ],
+  "books": [
+    {
+      "slug": "lead-buyers-playbook",
+      "group": "leads",
+      "order": 1,
+      "title": "The Lead Buyer's Playbook",
+      "subtitle": "How to Turn Third-Party Leads Into a Predictable Revenue Engine",
+      "pitch": "How to judge a vendor, catch bad data before you pay for it, stay compliant, and reach the person while they still want to talk.",
+      "for": "People who buy leads in mortgage, insurance, solar and home improvement.",
+      "status": "published",
+      "published": "2025-11",
+      "url": "https://leadbuyersplaybook.com",
+      "amazon": "https://www.amazon.com/dp/B0G6S3GCX5",
+      "repo": "Bill-Rice-Strategy-Group/lead-buyer-playbook",
+      "cover": "series/covers/lead-buyers-playbook.jpg"
+    },
+    {
+      "slug": "nobody-answers",
+      "group": "leads",
+      "order": 2,
+      "title": "Nobody Answers",
+      "subtitle": "A Story About Aged Leads, AI, and the Agents Who Still Get the Yes",
+      "pitch": "A life insurance agent whose phone stopped working and his daughter, whose job just went to AI, build a two-person practice where the assistant does the paperwork and he keeps the kitchen table.",
+      "for": "Any agent who works aged leads, and the son or daughter who's been asked to help.",
+      "status": "in-progress",
+      "url": "https://workagedleads.com",
+      "amazon": null,
+      "repo": "Bill-Rice-Strategy-Group/aged-lead-book",
+      "cover": "series/covers/nobody-answers.jpg"
+    },
+    {
+      "slug": "sales-team-of-one",
+      "group": "team-of-one",
+      "order": 1,
+      "title": "Sales Team of One",
+      "subtitle": "How to Stay Irreplaceable When AI Comes for the Sales Team",
+      "pitch": "A software founder has one year to become his company's entire revenue engine, and finds that what a machine can't copy is a person who knows one subject deeply.",
+      "for": "Founders, solo sellers, consultants, and anyone handed a number and no headcount.",
+      "status": "published",
+      "published": "2026-10",
+      "url": "https://salesteamofone.com",
+      "amazon": "https://www.amazon.com/dp/B0HMFQ2C9G",
+      "repo": "Bill-Rice-Strategy-Group/sales-team-of-one",
+      "cover": "series/covers/sales-team-of-one.jpg"
+    },
+    {
+      "slug": "broke-at-a-million",
+      "group": "team-of-one",
+      "order": 2,
+      "title": "Broke at a Million",
+      "subtitle": "Why Profitable Businesses Run Out of Cash, and How to See It Coming",
+      "_subtitle_note": "Working subtitle, approved as working text 15 Oct 2026 (LIBRARY-AUDIT.md). Update here when it locks.",
+      "_cast_note": "Just getting started; the cast is not set (Bill, 28 Nov 2026). Keep character names out of the pitch until it is.",
+      "pitch": "You just had your best year, and you are afraid to open the bank account. The Crosscheck puts five numbers on one page, read every week, so you see a cash problem while you can still fix it.",
+      "for": "Owners of growing businesses that are profitable on paper and short on cash.",
+      "status": "serializing",
+      "url": "https://brokeatamillion.com",
+      "amazon": null,
+      "repo": "Bill-Rice-Strategy-Group/broke-at-a-million",
+      "cover": null
+    }
+  ],
+  "pen_names": [
+    {
+      "name": "William Jeffries",
+      "genre": "Fiction: the Sisu Bay paranormal romance series",
+      "url": "https://williamjeffriesbooks.com",
+      "catalog": "billriceusa/penwell:catalog.json",
+      "note": "A demarcation for a very different audience, not a secret (Bill, 28 Nov 2026). Listed on billrice.com/books in its own section. Not listed in the business books' 'Also by Bill Rice' pages unless Bill says otherwise."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "_about": "The canonical publishing facts for every William Jeffries book. The website (williamjeffriesbooks.com) syncs from this file with `npm run sync:catalog`; never edit the site's copy of these facts by hand. A book's premise is public only when `premise_public` is true. Winter Claim's description is the published KDP description; check_catalog.py fails if publishing/covers/build_covers.py's back copy drifts from it.",
+  "author": "William Jeffries",
+  "publisher": "William Jeffries Press",
+  "series": [
+    {
+      "slug": "sisu-bay",
+      "name": "Sisu Bay",
+      "promise": "Every Sisu Bay novel is one couple, start to finish, with a happy ending."
+    }
+  ],
+  "books": [
+    {
+      "slug": "winter-claim",
+      "series": "sisu-bay",
+      "order": 1,
+      "title": "Winter Claim",
+      "subtitle": "A Sisu Bay Vampire Romance",
+      "status": "published",
+      "premise_public": true,
+      "published_version": "1.2",
+      "working_version": "1.3",
+      "kindle": {
+        "asin": "B0HMM6QXDW",
+        "url": "https://www.amazon.com/dp/B0HMM6QXDW",
+        "on_sale": "2026-11-19",
+        "price_usd": 2.99
+      },
+      "paperback": {
+        "isbn": "979-8-953622-04-2",
+        "url": "https://www.amazon.com/dp/B0HPW29C2N",
+        "on_sale": "2026-11-19"
+      },
+      "cover": "publishing/out/winter-claim-kindle-cover.jpg",
+      "hook": "He plows her road at three in the morning and never knocks. She's started waiting up.",
+      "description": [
+        "Maren is forty-six, nineteen months a widow, and very good at finding out who really owns the land. She came to Sisu Bay, at the top of Michigan’s Keweenaw Peninsula, for six weeks of title work. Then the snow closed the road.",
+        "Out here it falls twenty feet a year. The town is kind to her and tells her nothing. Every morning her drive is already clear, and no one will say by whom.",
+        "Nick appears fifty. He has been in this county for more than a century, and what he owns is not the ground but everything underneath it. He is patient, courteous, and careful with his hands. There is one house in Sisu Bay he cannot enter, and she is sleeping in it. There is one place on her land he can — the sauna.",
+        "Two grown-ups. One long, dark winter. A line he swore he’d never cross, and something in the dark that is coming for her. Maren has stopped being careful. That makes her very dangerous to want."
+      ]
+    },
+    {
+      "slug": "poor-rock",
+      "series": "sisu-bay",
+      "order": 2,
+      "title": "Poor Rock",
+      "subtitle": "A Sisu Bay Vampire Romance",
+      "status": "preorder",
+      "premise_public": true,
+      "kindle": {
+        "asin": "B0HMYT627P",
+        "url": "https://www.amazon.com/dp/B0HMYT627P",
+        "on_sale": "2026-12-10",
+        "price_usd": 4.99
+      },
+      "paperback": {
+        "isbn": "979-8-953622-05-9",
+        "url": null,
+        "on_sale": "2026-12-10"
+      },
+      "cover": "publishing/out/poor-rock-kindle-cover.jpg",
+      "hook": "She bought a hotel she never saw. He cannot come in until she asks.",
+      "description": [
+        "Colleen Rafferty ran her husband’s hotels for twenty years.",
+        "He kept the hotels. She took her half of the money, bought the cheapest inn in Michigan from an airport bar, and did not look at the pictures.",
+        "It has a view of a bay the government has never heard of, a sign with half its letters gone, and a cellar the listing called unfinished.",
+        "On her first week, somebody starts fixing the place. The front steps are reset overnight, true and dry. There is never a note. The only person she ever sees is a big, plain man at the edge of her lot after dark, polite, patient, and completely unwilling to leave.",
+        "Rocco Barone is as patient as the stonemason he used to be. He will carry anything for her as far as the threshold and not one step past it, and when she asks him why, he gives her an answer that is true and is not the reason.",
+        "He cannot come through her door unless she asks him in.",
+        "She is not in the mood to ask.",
+        "Then the Inn gets its first paying guest: charming, well dressed, cash in advance, here for the month. He asks, very politely, about the cellar.",
+        "Colleen has spent twenty years making sure everyone else was looked after. She has never once been the one who decided who gets to come in.",
+        "She is about to find out what that is worth."
+      ],
+      "_note": "Kindle pre-order live 29 Oct 2026 (B0HMYT627P) at $4.99. Release moved from 7 Jan 2027 to Thu 10 Dec 2026, Kindle and paperback (Bill, 7 Nov 2026); the KDP pre-order date must be changed to match. Paperback not yet listed. description and hook are the site jacket copy (book2/KDP-SETUP-GUIDE.md section 5); confirm they match what was pasted into KDP."
+    },
+    {
+      "slug": "old-blood",
+      "series": "sisu-bay",
+      "order": 3,
+      "title": "Old Blood",
+      "subtitle": "A Sisu Bay Vampire Romance",
+      "status": "drafting",
+      "premise_public": true,
+      "expected_public": "February 2027",
+      "cover": "publishing/out/old-blood-kindle-cover.jpg",
+      "kindle": {
+        "asin": null,
+        "url": null,
+        "on_sale": "2027-02-18",
+        "price_usd": 4.99,
+        "isbn": "979-8-953622-06-6"
+      },
+      "paperback": {
+        "isbn": "979-8-953622-07-3",
+        "url": null,
+        "on_sale": "2027-02-18"
+      },
+      "hook": "Somebody in this county is giving the dying more time. The man who has been counting it cannot die.",
+      "description": [
+        "Dr. Teresa Gallo sits with people while they die. She is very good at telling a family how long they have.",
+        "Two years ago she wrote one of those deaths down exactly as it happened, and a grieving son used her own chart against her. The board cleared her. The hospital let her go anyway. So she took the one job nobody else applied for: a small clinic in Calumet, at the top of Michigan, in February.",
+        "In her first week, her numbers stop matching her patients. A man given days sits up in bed. A hospice bill gets paid by no one. A private nurse sits nights with the dying, and no agency sent her.",
+        "There is one other person in the county who keeps count. Peppe is thin and cheerful and writes everything down: every truck on the road, every funeral, every stranger who signs the register at the Inn. He has done it for more than a hundred years. The night Teresa signed in, he stopped in the middle of a number.",
+        "He has never once walked into a house without being asked.",
+        "He knows what the nurse is. He knows what Teresa's family was, on a mountain in Calabria, long before she was born.",
+        "He has it all written down. He just has not told her."
+      ],
+      "_note": "Release Thu 18 Feb 2027, Kindle and paperback (Bill, 9 Nov; reconfirmed 27 Nov). Hook A and the description approved by Bill 27 Nov (book3/PREORDER-COPY-AND-COVER.md); premise public from that day. Pre-order target Fri 4 Dec; the ASIN goes here when KDP shows it. The prologue and ch1-3 ship in Poor Rock's back matter."
+    },
+    {
+      "slug": "long-chain",
+      "series": "sisu-bay",
+      "order": 4,
+      "title": "Long Chain",
+      "status": "planned",
+      "premise_public": false,
+      "_note": "The Tropea book. Bill writes it."
+    },
+    {
+      "slug": "deep-summer",
+      "series": "sisu-bay",
+      "order": 5,
+      "title": "Deep Summer",
+      "status": "planned",
+      "premise_public": false
+    },
+    {
+      "slug": "free-and-clear",
+      "series": "sisu-bay",
+      "order": 6,
+      "title": "Free and Clear",
+      "status": "planned",
+      "premise_public": false,
+      "_note": "Pairing needs a rethink under the couple-age rule (CONSTRAINTS-v1.md, Poor Rock branch)."
+    }
+  ]
+}

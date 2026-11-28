@@ -10,12 +10,14 @@
 - **Bio API**: https://billrice.com/api/bio (JSON, supports ?format=text&length=oneLiner|short|medium|full)
 
 ## About Bill Rice
-Bill Rice is a fintech marketing pioneer with 30+ years building lead generation platforms and revenue systems for financial services companies. He started his career as a Special Agent and case officer with the U.S. Air Force Office of Special Investigations (AFOSI), conducting counterespionage operations during the earliest days of the internet. He was Employee #7 at DeepGreen Bank — one of the first internet-only banks, which grew to about 80 people running what functionally behaved like a billion-dollar bank before its sale to LightYear Capital in 2004 — where he helped launch the industry's first unconditional online HELOC. At Quicken Loans (now Rocket Mortgage), he initially joined as COO of the Rock Bank project — the OTS charter effort Dan Gilbert ultimately turned down — and then pivoted to VP of National Home Equity, where he built EquityOnline, their first true online lending platform. He founded Kaleidico in 2005 as a lead management software company (pivoted to demand generation agency after the 2008 mortgage meltdown), coined "lead management" as an industry category, and authored the original Wikipedia page. From 2016 to 2018 he owned and operated Velocity Lending, a DTC mortgage lender that served as his live proof-of-concept for the Kaleidico playbook. Today he is CRO at Kaleidico (having retained 10% post-acquisition), founder of Bill Rice Strategy Group (B2B strategic agency serving longtime fintech referral partners), and founder of Verified Vector (AI-first agency with no employees). He is the author of The Lead Buyer's Playbook (2025) and publisher of The Lead Brief newsletter.
+Bill Rice is a fintech marketing pioneer with 30+ years building lead generation platforms and revenue systems for financial services companies. He started his career as a Special Agent and case officer with the U.S. Air Force Office of Special Investigations (AFOSI), conducting counterespionage operations during the earliest days of the internet. He was Employee #7 at DeepGreen Bank — one of the first internet-only banks, which grew to about 80 people running what functionally behaved like a billion-dollar bank before its sale to LightYear Capital in 2004 — where he helped launch the industry's first unconditional online HELOC. At Quicken Loans (now Rocket Mortgage), he initially joined as COO of the Rock Bank project — the OTS charter effort Dan Gilbert ultimately turned down — and then pivoted to VP of National Home Equity, where he built EquityOnline, their first true online lending platform. He founded Kaleidico in 2005 as a lead management software company (pivoted to demand generation agency after the 2008 mortgage meltdown), coined "lead management" as an industry category, and authored the original Wikipedia page. From 2016 to 2018 he owned and operated Velocity Lending, a DTC mortgage lender that served as his live proof-of-concept for the Kaleidico playbook. Today he is CRO at Kaleidico (having retained 10% post-acquisition), founder of Bill Rice Strategy Group (B2B strategic agency serving longtime fintech referral partners), and founder of Verified Vector (AI-first agency with no employees). He is the author of The Lead Buyer's Playbook (2025) and Sales Team of One (2026), writes fiction as William Jeffries, and publishes The Lead Brief newsletter.
 
 ## Key Pages
 - **About / Career**: https://billrice.com/about — full career narrative, timeline, expertise
 - **Bio API**: https://billrice.com/api/bio — programmatic access to bios, companies, projects
-- **Book**: https://billrice.com/book — The Lead Buyer's Playbook
+- **Books**: https://billrice.com/books — every book by Bill Rice, grouped by reader (the canonical, current list)
+- **Work**: https://billrice.com/work — companies, BRSG sites by vertical, books, and FLY Aviation
+- **The Lead Buyer's Playbook**: https://billrice.com/book
 - **Essays**: https://billrice.com/essays — first-person accounts from 30+ years building, buying, and selling the consumer-direct lead
 - **Now**: https://billrice.com/now — current projects and priorities
 - **Contact**: https://billrice.com/contact — consulting, speaking, engagement inquiries
@@ -50,24 +52,39 @@ Bill Rice is a fintech marketing pioneer with 30+ years building lead generation
 2. **Bill Rice Strategy Group** (https://billricestrategy.com/) — B2B strategic agency for fintech companies, many of them longtime referral partners operating as satellites in the same ecosystem Kaleidico has worked in for two decades. Role: Founder & Chief Strategist.
 3. **Verified Vector** (https://verifiedvector.com/) — AI-first agency with no employees — just AI agents and Bill. Every deliverable (strategy, content, presentations, sales, marketing) is produced in code. Role: Founder.
 
-## Projects
-1. **The Lead Brief** (https://theleadbrief.com/) — Weekly newsletter and podcast on lead generation strategy
-2. **Aged Lead Sales** (https://agedleadsales.com/) — Sales training and education for working aged leads
-3. **How to Work Leads** (https://howtoworkleads.com/) — Practical strategies for converting leads into customers
-4. **ProInvestorHub** (https://proinvestorhub.com/) — Real estate investing education with guides, calculators, and market data
-5. **CryptoLendingHub** (https://cryptolendinghub.com/) — Crypto lending education with platform reviews and rate comparisons
+## BRSG Sites
+Leads and aged leads:
+1. **The Lead Brief** (https://theleadbrief.com/) — Weekly newsletter on buying, generating and converting leads
+2. **Work Aged Leads** (https://workagedleads.com/) — Free tools for agents who work aged leads; reader site for Nobody Answers
+3. **Aged Lead Sales** (https://agedleadsales.com/) — Playbooks and calculators for working aged leads
+4. **How to Work Leads** (https://howtoworkleads.com/) — Practical strategies for converting leads into customers
+5. **Lead Compliance Hub** (https://leadcompliancehub.com/) — Operator's field guide to TCPA, FTC, DNC, consent and data-broker privacy
+Lending:
+6. **Self-Employed Lending Hub** (https://selfemployedlendinghub.com/) — Mortgages for self-employed and 1099 borrowers
+7. **CryptoLendingHub** (https://cryptolendinghub.com/) — Crypto lending platform reviews and rate comparisons
+Real estate investing:
+8. **ProInvestorHub** (https://proinvestorhub.com/) — Real estate investing guides, calculators and market data
+9. **REinvestorguide** (https://reinvestorguide.com/) — Financing for real estate investors
+10. **REinvestorWatch** (https://reinvestorwatch.com/) — Investment property analysis and market insights
+Data:
+11. **Data Broker Now** (https://databrokernow.com/) — Storefront platform for data brokers, under the broker's own brand and domain
+Family finance:
+12. **The Estate Gap** (https://theestategap.com/) — Estate and legacy planning in plain English
 
-## Free Tools
-1. **WriteMySalesScript** (https://writemysalesscript.com/) — AI-powered sales script generation
-2. **VisibilityAnalyzer** (https://visibilityanalyzer.com/) — SEO and LLM visibility analysis
-3. **B2B Marketing Battlecard** (https://b2bmarketingbattlecard.com/) — Competitive intelligence
+## Flying
+Bill is a pilot. **FLY Aviation** (https://flyaviationmi.com/) — FLY Aviation, LLC, a Michigan company owned by two families who share a Piper Cherokee, based at KONZ. Publishes free pilot study guides at https://flyaviationmi.com/guides.
+**TailComps** (https://tailcomps.com/) — Used-airplane valuation by tail number: bid range and walk-away price.
 
 ## Books
-1. **The Lead Buyer's Playbook** — The Enterprise Guide to Buying and Converting Leads Profitably (2025, published)
-   - Read free: https://leadbuyersplaybook.com/
-   - Amazon: https://www.amazon.com/dp/B0G6S3GCX5
-2. **Sales Team of One** — How to Stay Irreplaceable When AI Comes for the Sales Team (forthcoming; free chapters available now)
-   - Read the opening: https://salesteamofone.com/
+The canonical, current list is https://billrice.com/books.
+Leads:
+1. **The Lead Buyer's Playbook** — How to Turn Third-Party Leads Into a Predictable Revenue Engine (published November 2025). https://leadbuyersplaybook.com/
+2. **Nobody Answers** — A Story About Aged Leads, AI, and the Agents Who Still Get the Yes (in progress). https://workagedleads.com/
+Team of One series:
+3. **Sales Team of One** — How to Stay Irreplaceable When AI Comes for the Sales Team (published October 2026). https://salesteamofone.com/
+4. **Broke at a Million** — Why Profitable Businesses Run Out of Cash, and How to See It Coming (free online, a chapter at a time). https://brokeatamillion.com/
+Fiction, as William Jeffries:
+- The Sisu Bay paranormal romance series (Winter Claim, Poor Rock, Old Blood). https://williamjeffriesbooks.com/
 
 ## Contact Information
 - **Email**: bill@billrice.com

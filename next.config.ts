@@ -82,6 +82,13 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // 2026-11-28: the full portfolio moved to /work (src/content/work.ts).
+      // /projects/[slug] detail pages stay; only the index redirects.
+      {
+        source: '/projects',
+        destination: '/work',
+        permanent: true,
+      },
       // Retired 2026-07-30. Ten machine-drafted industry posts were removed from
       // the canonical record (see scripts/unpublish-industry-posts.ts). They have
       // no topical successor on this domain — the writing surface that remains is

@@ -6,6 +6,8 @@ import { ABOUT_PAGE_QUERY, SITE_SETTINGS_QUERY } from '@/sanity/lib/queries'
 import { PortableText } from '@/components/portable-text'
 import { aboutProfilePageStructuredData } from '@/lib/structured-data'
 import { JsonLd } from '@/components/json-ld'
+import { FLYING } from '@/content/work'
+import { FICTION } from '@/lib/catalog'
 
 export const metadata: Metadata = {
   title: 'About Bill Rice | Career, Experience & Expertise',
@@ -428,6 +430,32 @@ export default async function AboutPage() {
                   </p>
                 </div>
               )}
+            </section>
+
+            {/* Beyond the office. Code-owned (not Sanity) so the flying facts follow
+                FLY Aviation's rules: no N-number, no hangar, no names of the sons. */}
+            <section className="mb-16" aria-labelledby="beyond-heading">
+              <h2 id="beyond-heading" className="text-2xl font-bold text-gray-900 mb-6">Beyond the Office</h2>
+              <div className="space-y-3 text-gray-600">
+                <p>
+                  {FLYING.pilot} {FLYING.business} {FLYING.passion}{' '}
+                  <a href={FLYING.url} target="_blank" rel="noopener noreferrer" className="text-black underline hover:text-gray-700">
+                    flyaviationmi.com
+                  </a>
+                </p>
+                <p>
+                  I also write fiction as {FICTION.author}: the {FICTION.series.name} novels. All my books, business and
+                  fiction, are on the{' '}
+                  <Link href="/books" className="text-black underline hover:text-gray-700">
+                    Books page
+                  </Link>
+                  , and everything I run is on{' '}
+                  <Link href="/work" className="text-black underline hover:text-gray-700">
+                    Work
+                  </Link>
+                  .
+                </p>
+              </div>
             </section>
 
             {/* Connect */}
