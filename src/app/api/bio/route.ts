@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AMAZON_LBP_URL, AMAZON_STOO_URL } from '@/lib/books';
+import { ALL_BOOKS, STATUS_LABEL } from '@/lib/catalog';
+import { BRSG_SITES } from '@/content/work';
 
 const bioData = {
   name: 'Bill Rice',
@@ -57,32 +58,28 @@ const bioData = {
     },
   ],
 
-  projects: [
-    { name: 'Aged Lead Sales', url: 'https://agedleadsales.com/', description: 'Sales training and education for working aged leads.' },
-    { name: 'How to Work Leads', url: 'https://howtoworkleads.com/', description: 'Practical strategies for converting leads into customers.' },
-    { name: 'ProInvestorHub', url: 'https://proinvestorhub.com/', description: 'Real estate investing education with guides, calculators, and market data.' },
-    { name: 'CryptoLendingHub', url: 'https://cryptolendinghub.com/', description: 'Crypto lending education with platform reviews and rate comparisons.' },
-    { name: 'The Lead Brief', url: 'https://theleadbrief.com/', description: 'Weekly newsletter and podcast on lead generation strategy.' },
-  ],
+  // projects and books read the same sources as the website, so this endpoint
+  // cannot drift from /work and /books: src/content/work.ts (BRSG sites) and the
+  // synced book catalog (books-shared series/catalog.json). Bill Rice's books only:
+  // the William Jeffries fiction stays out of this machine-readable Bill Rice
+  // record (Bill, 29 Nov 2026: no machine-readable link between the two).
+  projects: BRSG_SITES.flatMap((group) =>
+    group.items.map((item) => ({
+      name: item.name,
+      url: item.url,
+      description: item.description,
+      vertical: group.name,
+    })),
+  ),
 
-  books: [
-    {
-      title: "The Lead Buyer's Playbook",
-      subtitle: 'The Enterprise Guide to Buying and Converting Leads Profitably',
-      year: 2025,
-      status: 'published',
-      url: 'https://leadbuyersplaybook.com/',
-      amazon: AMAZON_LBP_URL,
-    },
-    {
-      title: 'Sales Team of One',
-      subtitle: 'How to Stay Irreplaceable When AI Comes for the Sales Team',
-      year: 2026,
-      status: 'forthcoming — free chapters available now',
-      url: 'https://salesteamofone.com/',
-      amazon: AMAZON_STOO_URL,
-    },
-  ],
+  books: ALL_BOOKS.map((book) => ({
+    title: book.title,
+    subtitle: book.subtitle,
+    status: STATUS_LABEL[book.status],
+    ...(book.published ? { published: book.published } : {}),
+    url: book.url,
+    amazon: book.amazon,
+  })),
 
   expertise: [
     'Demand Generation',
