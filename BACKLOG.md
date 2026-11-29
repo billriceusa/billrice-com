@@ -12,7 +12,7 @@ Single source of truth for billrice.com work. Last updated 2026-07-30.
 Bill: billrice.com is the **complete picture of all his work, projects and interests**: author home and compendium.
 
 - **`/books` is permanent.** Every book's printed "Also by Bill Rice" page ends with "The full, current list is at billrice.com/books". Never move or rename the route. Grouped by reader: Leads, Team of One, then Fiction as William Jeffries.
-- **The book list is not edited here.** It comes from `billriceusa/books-shared` `series/catalog.json` (Bill Rice books) and `billriceusa/penwell` `catalog.json` (William Jeffries). `npm run sync:catalog` writes `src/content/*-catalog.json` and `public/books/*.jpg`; commit the result. Same pattern as williamjeffriesbooks.com.
+- **The book list is not edited here.** It comes from `billriceusa/books-shared` `series/catalog.json` (Bill Rice books) and `billriceusa/william-jeffries` `catalog.json` (William Jeffries; was `billriceusa/penwell` until 29 Nov 2026). `npm run sync:catalog` writes `src/content/*-catalog.json` and `public/books/*.jpg`; commit the result. Same pattern as williamjeffriesbooks.com.
 - **William Jeffries is named and linked** (Bill amended the 24 Oct separation rule). Separate `@id`; no `sameAs` without Bill's call.
 - **`/work`** holds the companies, the BRSG sites by vertical, a pointer to /books, and FLY Aviation (business and passion). Data in `src/content/work.ts`. Never an N-number, hangar location, or the sons' names/ages/photos.
 - Nav: About · Books · Work · Essays · Now · Contact. `/book` (the LBP page) stays live and in the sitemap.

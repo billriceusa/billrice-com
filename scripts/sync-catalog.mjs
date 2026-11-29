@@ -3,11 +3,11 @@
  *
  *   npm run sync:catalog                                  # both repos' main, via gh
  *   npm run sync:catalog -- --ref <ref>                   # books-shared at a branch or tag
- *   npm run sync:catalog -- --local ../books-shared --penwell ../penwell   # local clones, via git
+ *   npm run sync:catalog -- --local ../books-shared --fiction ../william-jeffries   # local clones, via git
  *
  * The books are canonical; this site follows them. billriceusa/books-shared
  * series/catalog.json is THE list of Bill Rice books (the same file each book's
- * "Also by Bill Rice" page is generated from). billriceusa/penwell catalog.json
+ * "Also by Bill Rice" page is generated from). billriceusa/william-jeffries catalog.json
  * is the William Jeffries list. This writes both to src/content/ and copies
  * each named cover to public/books/<slug>.jpg at 600x960. Never hand-edit
  * those files; change the catalog in its repo and run this again.
@@ -30,7 +30,8 @@ const REF = arg('--ref') ?? 'main'
 
 const SOURCES = {
   books: { repo: 'billriceusa/books-shared', path: 'series/catalog.json', local: arg('--local'), ref: REF },
-  fiction: { repo: 'billriceusa/penwell', path: 'catalog.json', local: arg('--penwell'), ref: 'main' },
+  // --penwell is the pre-rename spelling of --fiction, kept so old notes still work.
+  fiction: { repo: 'billriceusa/william-jeffries', path: 'catalog.json', local: arg('--fiction') ?? arg('--penwell'), ref: 'main' },
 }
 
 function fetchRaw(src, path) {
