@@ -40,17 +40,6 @@ export const PROJECTS_QUERY = defineQuery(/* groq */ `
   }
 `)
 
-export const TOOLS_QUERY = defineQuery(/* groq */ `
-  *[_type == "tool"] | order(order asc) {
-    _id,
-    name,
-    description,
-    url,
-    category,
-    price
-  }
-`)
-
 // ── Posts ──────────────────────────────────────────────
 // Note: categories[defined(@->)]->{...} filters reference-array elements
 // whose target documents have been deleted in Sanity, so the
