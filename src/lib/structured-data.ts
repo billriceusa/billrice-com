@@ -25,6 +25,7 @@ export const BRSG_ID = 'https://billricestrategy.com/#organization'
 export const VERIFIED_VECTOR_ID = 'https://verifiedvector.com/#organization'
 export const LEAD_BUYERS_PLAYBOOK_ID = 'https://leadbuyersplaybook.com/#book'
 export const SALES_TEAM_OF_ONE_ID = 'https://salesteamofone.com/#book'
+export const NOBODY_ANSWERS_ID = 'https://workagedleads.com/#book'
 
 export const personStructuredData = {
   "@type": "Person",
@@ -52,7 +53,8 @@ export const personStructuredData = {
   ],
   "author": [
     { "@id": LEAD_BUYERS_PLAYBOOK_ID },
-    { "@id": SALES_TEAM_OF_ONE_ID }
+    { "@id": SALES_TEAM_OF_ONE_ID },
+    { "@id": NOBODY_ANSWERS_ID }
   ],
   "knowsAbout": [
     "Lead Generation",
@@ -191,6 +193,20 @@ export const bookNodes = [
     "url": "https://salesteamofone.com/",
     "bookFormat": "https://schema.org/EBook",
     "description": "The sales org that used to feed a seller is being automated out from under the people standing on it. A field guide to being the whole team yourself — and wielding the thing that is coming for everyone else.",
+    "genre": "Business",
+    "inLanguage": "en"
+  },
+  {
+    "@type": "Book",
+    "@id": NOBODY_ANSWERS_ID,
+    "name": "Nobody Answers",
+    "alternateName": "A Story About Aged Leads, AI, and the Agents Who Still Get the Yes",
+    "author": { "@id": PERSON_ID },
+    "publisher": { "@id": PERSON_ID },
+    "url": "https://workagedleads.com/",
+    "datePublished": "2026-12",
+    "bookFormat": "https://schema.org/EBook",
+    "description": "A life insurance agent whose phone stopped working and his daughter, whose job just went to AI, build a two-person practice where the assistant does the paperwork and he keeps the kitchen table.",
     "genre": "Business",
     "inLanguage": "en"
   }

@@ -117,7 +117,7 @@ export default async function HomePage() {
                   Books
                 </h2>
                 <p className="mt-2 text-lg text-gray-500">
-                  For lead buyers and the agents who work the leads, and the Team of One series for solo operators.
+                  For lead buyers, and the Team of One series for small financial services teams that run with AI.
                 </p>
               </div>
 

@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: 'Books',
   description:
-    'Every book by Bill Rice, grouped by who it is for: lead buyers and agents, and the Team of One series for solo consultants and founders.',
+    'Every book by Bill Rice, grouped by who it is for: lead buyers, and the Team of One series of business fables for owners of small financial services teams that run with AI.',
   alternates: { canonical: '/books' },
 }
 

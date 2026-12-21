@@ -16,5 +16,5 @@
 /** The Lead Buyer's Playbook on Amazon. */
 export const AMAZON_LBP_URL = 'https://www.amazon.com/dp/B0G6S3GCX5'
 
-/** Sales Team of One is not on Amazon yet — free chapters only. */
-export const AMAZON_STOO_URL = null
+/** Sales Team of One on Amazon (Kindle). Same ASIN as books-shared series/catalog.json. */
+export const AMAZON_STOO_URL = 'https://www.amazon.com/dp/B0HMFQ2C9G'
