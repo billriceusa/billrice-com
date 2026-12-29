@@ -87,8 +87,8 @@
       "published": "2026-12",
       "url": "https://billricestrategy.com/books#nobody-reads",
       "site_label": "BillRiceStrategy.com",
-      "amazon": null,
-      "_amazon_note": "Bill published both editions on KDP 29 Dec 2026; not listed on Amazon yet that day. Add the link once the listing is live. ISBNs: ebook 979-8-9821396-4-1, paperback 979-8-9821396-5-8.",
+      "amazon": "https://www.amazon.com/dp/B0HY9LBD4B",
+      "_amazon_note": "Kindle B0HY9LBD4B, on sale 29 Dec 2026. Paperback B0HY9PF63J, listed but not yet buyable that evening. ISBNs: ebook 979-8-9821396-4-1, paperback 979-8-9821396-5-8.",
       "repo": "billriceusa/nobody-reads",
       "cover": "series/covers/nobody-reads.jpg"
     },
