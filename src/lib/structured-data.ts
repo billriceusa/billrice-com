@@ -26,6 +26,7 @@ export const VERIFIED_VECTOR_ID = 'https://verifiedvector.com/#organization'
 export const LEAD_BUYERS_PLAYBOOK_ID = 'https://leadbuyersplaybook.com/#book'
 export const SALES_TEAM_OF_ONE_ID = 'https://salesteamofone.com/#book'
 export const NOBODY_ANSWERS_ID = 'https://workagedleads.com/#book'
+export const NOBODY_READS_ID = 'https://billricestrategy.com/books#nobody-reads'
 
 export const personStructuredData = {
   "@type": "Person",
@@ -54,7 +55,8 @@ export const personStructuredData = {
   "author": [
     { "@id": LEAD_BUYERS_PLAYBOOK_ID },
     { "@id": SALES_TEAM_OF_ONE_ID },
-    { "@id": NOBODY_ANSWERS_ID }
+    { "@id": NOBODY_ANSWERS_ID },
+    { "@id": NOBODY_READS_ID }
   ],
   "knowsAbout": [
     "Lead Generation",
@@ -207,6 +209,20 @@ export const bookNodes = [
     "datePublished": "2026-12",
     "bookFormat": "https://schema.org/EBook",
     "description": "A life insurance agent whose phone stopped working and his daughter, whose job just went to AI, build a two-person practice where the assistant does the paperwork and he keeps the kitchen table.",
+    "genre": "Business",
+    "inLanguage": "en"
+  },
+  {
+    "@type": "Book",
+    "@id": NOBODY_READS_ID,
+    "name": "Nobody Reads",
+    "alternateName": "A Story About Content Strategy, AI, and the Executives Who Become the Center of Their Market",
+    "author": { "@id": PERSON_ID },
+    "publisher": { "@id": PERSON_ID },
+    "url": "https://billricestrategy.com/books#nobody-reads",
+    "datePublished": "2026-12",
+    "bookFormat": "https://schema.org/EBook",
+    "description": "A fintech founder has a blog full of posts and no customers from any of them. She has ninety days to win the credit union that could make her company, and what she needs is in her own numbers: something nobody else knows.",
     "genre": "Business",
     "inLanguage": "en"
   }
