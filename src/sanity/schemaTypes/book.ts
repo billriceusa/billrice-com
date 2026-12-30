@@ -53,6 +53,7 @@ export const book = defineType({
     defineField({
       name: 'freeReadUrl',
       title: 'Free Read URL',
+      description: 'Not shown on the site. The ebook is in KDP Select, so there is no free online edition.',
       type: 'url',
     }),
     defineField({
