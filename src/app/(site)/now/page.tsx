@@ -50,6 +50,17 @@ function formatDate(iso: string | null): string {
   }
 }
 
+/**
+ * The Now document in Sanity still says the Playbook is "Available free online
+ * and on Amazon". The free edition came down on 30 Dec 2026 (the ebook is in
+ * KDP Select), so correct the line here. Delete this once the document is edited.
+ */
+function withoutFreeEdition(priorities: NonNullable<NowPage['priorities']>): NonNullable<NowPage['priorities']> {
+  return JSON.parse(
+    JSON.stringify(priorities).replace(/Available free online and on Amazon/g, 'Available on Amazon'),
+  )
+}
+
 export default async function NowPage() {
   let now: NowPage | null = null
   try {
@@ -59,7 +70,7 @@ export default async function NowPage() {
     // fallback below
   }
 
-  const priorities = now?.priorities ?? []
+  const priorities = withoutFreeEdition(now?.priorities ?? [])
   const speakingTopics = now?.speakingTopics ?? []
   const consultingAvailability = now?.consultingAvailability ?? null
   const lastUpdated = now?.lastUpdated ?? null

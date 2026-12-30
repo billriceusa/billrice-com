@@ -138,7 +138,7 @@ const post1Body = [
 
   para([
     { text: "The Lead Buyer's Playbook", href: 'https://www.leadbuyerplaybook.com/' },
-    ". Free online or on Amazon.",
+    ". Available on Amazon.",
   ]),
 ]
 

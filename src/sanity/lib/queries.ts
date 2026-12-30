@@ -175,7 +175,6 @@ export const BOOK_QUERY = defineQuery(/* groq */ `
     },
     author->{ name, "slug": slug.current, image, bio },
     publishedDate,
-    freeReadUrl,
     purchaseLinks,
     chapters
   }

@@ -3,7 +3,7 @@ import { sanityFetch } from '@/sanity/lib/live'
 import { BOOK_QUERY } from '@/sanity/lib/queries'
 import { PortableText } from '@/components/portable-text'
 import { JsonLd } from '@/components/json-ld'
-import { AMAZON_LBP_URL } from '@/lib/books'
+import { AMAZON_LBP_KINDLE_URL, AMAZON_LBP_URL } from '@/lib/books'
 
 export const metadata: Metadata = {
   title: "The Lead Buyer's Playbook",
@@ -23,7 +23,6 @@ type Book = {
   coverImage: any
   author: { name: string | null; bio: string | null } | null
   publishedDate: string | null
-  freeReadUrl: string | null
   purchaseLinks: Array<{ platform: string; url: string; label: string; _key: string }> | null
   chapters: Array<{ number: number; title: string; description: string; _key: string }> | null
 }
@@ -79,12 +78,12 @@ export default async function BookPage() {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
             <a
-              href={book?.freeReadUrl || 'https://leadbuyersplaybook.com'}
+              href={AMAZON_LBP_KINDLE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#FFD000] hover:bg-[#E6BB00] text-black px-8 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2 text-center"
             >
-              Read Free Online
+              Get it on Kindle
             </a>
             {book?.purchaseLinks?.map((link) => (
               <a
@@ -152,7 +151,7 @@ export default async function BookPage() {
           <div className="max-w-3xl mx-auto mt-16">
             <div className="bg-gray-50 border border-gray-200 border-l-4 border-l-black rounded-lg p-7">
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-                Also from Bill Rice · Free chapters available now
+                Also from Bill Rice · Paperback and Kindle
               </p>
               <h2 className="text-2xl font-bold text-gray-900">Sales Team of One</h2>
               <p className="mt-1 text-gray-500">
@@ -167,9 +166,9 @@ export default async function BookPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block mt-5 bg-black hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-                aria-label="Read the opening of Sales Team of One free (opens in new tab)"
+                aria-label="See Sales Team of One (opens in new tab)"
               >
-                Read the Opening — salesteamofone.com
+                See the book at salesteamofone.com
               </a>
             </div>
           </div>

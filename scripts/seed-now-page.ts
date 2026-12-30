@@ -57,9 +57,7 @@ const doc = {
         paragraph([
           'Published my first book — ',
           { text: "The Lead Buyer's Playbook", href: 'https://www.leadbuyerplaybook.com/' },
-          '. The enterprise guide to buying and converting leads profitably, drawing on 30+ years in lead generation and mortgage lending. Available ',
-          { text: 'free online', href: 'https://www.leadbuyerplaybook.com/' },
-          ' and on Amazon.',
+          '. The enterprise guide to buying and converting leads profitably, drawing on 30+ years in lead generation and mortgage lending. Available on Amazon.',
         ]),
       ],
     },

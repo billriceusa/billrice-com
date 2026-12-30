@@ -90,9 +90,9 @@ export default async function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#FFD000] hover:bg-[#E6BB00] text-black px-8 py-3 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FFD000] focus:ring-offset-2 text-center"
-              aria-label="Read The Lead Buyer's Playbook free online (opens in new tab)"
+              aria-label="Get The Lead Buyer's Playbook (opens in new tab)"
             >
-              Read the Playbook — Free
+              Get the Playbook
             </a>
             <a
               href={LEAD_BRIEF_URL}

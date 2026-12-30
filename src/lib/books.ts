@@ -16,5 +16,11 @@
 /** The Lead Buyer's Playbook on Amazon. */
 export const AMAZON_LBP_URL = 'https://www.amazon.com/dp/B0G6S3GCX5'
 
+/**
+ * The same book on Kindle. The ebook is in KDP Select, so its text can't be
+ * online anywhere else: never link or label a free online edition.
+ */
+export const AMAZON_LBP_KINDLE_URL = 'https://www.amazon.com/dp/B0G8LS1BCC'
+
 /** Sales Team of One on Amazon (Kindle). Same ASIN as books-shared series/catalog.json. */
 export const AMAZON_STOO_URL = 'https://www.amazon.com/dp/B0HMFQ2C9G'
